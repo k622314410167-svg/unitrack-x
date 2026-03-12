@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dịch vụ - UNiTrack X</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+font-family:'Montserrat',sans-serif;
+}
+
+/* tracking section */
+
+.tracking{
+max-width:900px;
+margin:auto;
+padding:60px 20px;
+text-align:center;
+}
+
+.tracking h1{
+margin-bottom:10px;
+}
+
+.tracking p{
+margin-bottom:25px;
+color:#555;
+}
+
+/* input */
+
+.tracking input{
+width:60%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:6px;
+font-family:'Montserrat',sans-serif;
+}
+
+.tracking button{
+padding:12px 20px;
+margin-left:10px;
+background:#6a9cff;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.tracking button:hover{
+background:#4a7cff;
+}
+
+/* timeline */
+
+.timeline{
+margin-top:40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.step{
+flex:1;
+padding:10px;
+background:#eee;
+margin:0 5px;
+border-radius:6px;
+font-size:14px;
+}
+
+.step.active{
+background:#6a9cff;
+color:white;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<nav>
+
+<h2>🚢 UNiTrack X</h2>
+
+<ul>
+<li><a href="index.html">Trang chủ</a></li>
+<li><a href="about.html">Giới thiệu</a></li>
+<li><a href="services.html">Dịch vụ</a></li>
+<li><a href="customs.html">Thủ tục hải quan</a></li>
+<li><a href="contact.html">Liên hệ</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+
+
+<section class="tracking">
+
+<h1>Dịch vụ theo dõi lô hàng</h1>
+
+<p>
+UNiTrack X cung cấp công cụ tra cứu lô hàng giúp doanh nghiệp xuất nhập khẩu và các công ty logistics
+theo dõi trạng thái container một cách nhanh chóng và thuận tiện.
+</p>
+
+<p>
+Người dùng chỉ cần nhập Booking Number hoặc Bill of Lading để kiểm tra tiến trình vận chuyển của lô hàng.
+Hệ thống sẽ hiển thị trạng thái vận chuyển từ lúc đặt booking cho đến khi hàng được giao thành công.
+</p>
+
+
+<input type="text" id="trackingInput" placeholder="Nhập mã vận đơn hoặc booking number...">
+
+<button onclick="trackShipment()">Tra cứu</button>
+
+<div id="result" style="margin-top:20px;"></div>
+
+
+<div class="timeline">
+
+<div class="step" id="s1">Booked</div>
+<div class="step" id="s2">Loaded</div>
+<div class="step" id="s3">Sailing</div>
+<div class="step" id="s4">Arrived</div>
+<div class="step" id="s5">Delivered</div>
+
+</div>
+
+</section>
+
+
+
+<footer>
+
+<div class="footer-container">
+
+<div>
+
+<h3>UNiTrack X</h3>
+
+<p>Nền tảng theo dõi lô hàng tập trung cho doanh nghiệp logistics.</p>
+
+</div>
+
+<div>
+
+<h4>Contact</h4>
+
+<p>Email: support@unitrackx.com</p>
+<p>Phone: +84 123 456 789</p>
+<p>Hanoi, Vietnam</p>
+
+</div>
+
+</div>
+
+<p class="copyright">© 2026 UNiTrack X</p>
+
+</footer>
+
+
+
+<script>
+
+function trackShipment(){
+
+let code=document.getElementById("trackingInput").value;
+let result=document.getElementById("result");
+
+if(code===""){
+result.innerHTML="Vui lòng nhập mã vận đơn";
+return;
+}
+
+let steps=["s1","s2","s3","s4","s5"];
+
+steps.forEach(s=>{
+document.getElementById(s).classList.remove("active");
+});
+
+let randomStep=Math.floor(Math.random()*5)+1;
+
+for(let i=1;i<=randomStep;i++){
+document.getElementById("s"+i).classList.add("active");
+}
+
+let statusText=[
+"Đã đặt booking",
+"Container đã lên tàu",
+"Tàu đang vận chuyển",
+"Tàu đã đến cảng đích",
+"Đã giao hàng thành công"
+];
+
+result.innerHTML=
+"<p><b>Mã vận đơn:</b> "+code+"</p>"+
+"<p><b>Trạng thái:</b> "+statusText[randomStep-1]+"</p>";
+
+}
+
+</script>
+
+</body>
+
+</html>
